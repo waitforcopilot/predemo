@@ -1,0 +1,9 @@
+node_modules/
+data/
+test-results/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+ARK_DEBUG_RAW*

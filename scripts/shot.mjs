@@ -1,0 +1,17 @@
+import { chromium } from '@playwright/test';
+const url = process.argv[2];
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const p = await b.newPage({ viewport: { width: 1440, height: 950 }, deviceScaleFactor: 1 });
+await p.goto(url, { waitUntil: 'networkidle' });
+await p.screenshot({ path: '/tmp/v2-overview.png' });
+await p.click('.nav-item[data-target="workbench"]'); await p.waitForTimeout(300);
+await p.screenshot({ path: '/tmp/v2-workbench.png' });
+await p.click('#openReqs'); await p.waitForTimeout(400);
+await p.click('[data-f="数据源"]'); await p.waitForTimeout(250);
+await p.screenshot({ path: '/tmp/v2-drawer.png' });
+const m = await b.newPage({ viewport: { width: 390, height: 844 } });
+await m.goto(url, { waitUntil: 'networkidle' });
+await m.screenshot({ path: '/tmp/v2-mobile.png' });
+const overflow = await m.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+console.log(JSON.stringify({ overflow, views: await m.locator('.nav-item').count() }));
+await b.close();
