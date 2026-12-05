@@ -141,3 +141,4 @@ Playwright 真跑（新建项目 → 新建会话 → 连发两轮）：
 | 观感 | 数字偏大（全集团口径随手编）、KPI 三张 | 指标分五张（人均应发、待处理异常等），金额量级更可信，表头带「10 视图 / 45 需求 / 30 项 P0」 |
 
 结论：**pro 的输出更适合客户现场直接讲**，代价是耗时翻倍、token 翻倍；turbo 适合当草稿机快速迭代结构，定稿前用 pro 重跑一版。
+Maintenance note: This repository records open-source contribution attribution.
